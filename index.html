@@ -8557,7 +8557,7 @@ let MF='all',MT='mist';
 /* Grammar səhvləri grammar/ səhifəsində saxlanılır (gr_mist: "blok#n" → say); sual mətnləri lazım olanda oradan oxunur */
 let GTD=null,GTL=0;
 function grMist(){try{return JSON.parse(localStorage.getItem('gr_mist')||'{}')||{}}catch(e){return {}}}
-function grLoad(){if(GTD||GTL)return;GTL=1;fetch('grammar/index.html',{cache:'force-cache'}).then(r=>r.text()).then(t=>{const i=t.indexOf('const GT = ')+11,j=t.indexOf('\n',i);GTD=JSON.parse(t.slice(i,j).replace(/;\s*$/,''));if(document.getElementById('mlist-root'))mistakes()}).catch(()=>{GTL=0})}
+function grLoad(){if(GTD||GTL)return;GTL=1;fetch('grammar/index.html',{cache:'force-cache'}).then(r=>r.text()).then(t=>{const i=t.indexOf('const GT = ')+11,j=t.indexOf('\n',i);GTD=JSON.parse(t.slice(i,j).replace(/;\s*$/,''));try{const g=JSON.parse(localStorage.getItem('mnv-gedit')||'{}')||{};for(const k in g){const [b,n]=k.split('#'),bl=GTD.blocks.find(x=>x.id===b);if(bl&&bl.tests[+n]&&g[k]&&Array.isArray(g[k].o))bl.tests[+n]=g[k]}}catch(e){}if(document.getElementById('mlist-root'))mistakes()}).catch(()=>{GTL=0})}
 const plainG=s=>String(s).replace(/<br\/?>/g,' ').replace(/<[^>]+>/g,'');
 function grItem(k){
   const [bid,n]=k.split('#');if(!GTD)return `<div class="mi" style="--mc:var(--pu)"><div><div class="x">Grammar · yüklənir…</div></div></div>`;
@@ -9428,6 +9428,7 @@ async function tSave(){
   if(!key){TMSG='Əvvəlcə "Cədvəl açarı"nı daxil edin.';return tHome()}
   TMSG='Saxlanılır…';tHome();
   try{const ed={};for(const k in PEDIT)if(IDX[k])ed[k]=PEDIT[k];const state={del:[...PEND],edit:ed,note:DNOTE};
+    try{const r0=await fetch(SHEET_URL+'?a=cfg&_='+Date.now());const o0=await r0.json();if(o0&&o0.state&&o0.state.gedit)state.gedit=o0.state.gedit}catch(e){throw new Error('net')} /* Grammar düzəlişləri itməsin */
     const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'cfg',key,state})});
     const o=await r.json();if(!o.ok)throw new Error(o.error||'x');
     lsSet('mnv-cfg',state);TMSG='Saxlanıldı. Səhifə yenilənir…';EDM=false;edBar();tHome();setTimeout(()=>location.reload(),600);
@@ -9753,8 +9754,8 @@ const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 
 /* 🔐 müəllim girişi: şifrə serverdə yoxlanılır (saytın kodunda şifrə yoxdur); bu cihazda bir dəfə daxil olduqdan sonra yadda qalır */
 /* ✏️ Redaktə rejimi: müəllim adi menyularla gəzir; taska toxunanda o taskın sualları düzəliş üçün açılır */
 let EDM=false;
-function edStart(){EDM=true;edBar();home()}
-function edStop(){EDM=false;edBar();tHome()}
+function edStart(){EDM=true;try{sessionStorage.setItem('mnv-edm','1')}catch(e){}edBar();home()}
+function edStop(){EDM=false;try{sessionStorage.removeItem('mnv-edm')}catch(e){}edBar();tHome()}
 function edBar(){let b=document.getElementById('edbar');if(!EDM){if(b)b.remove();document.body.classList.remove('edm');return}
   if(!b){b=document.createElement('div');b.id='edbar';document.body.appendChild(b);new MutationObserver(()=>edBar()).observe(app,{childList:true})}
   document.body.classList.add('edm');const n=pendN();
@@ -9886,6 +9887,9 @@ function wsRun(q){
   box.innerHTML=`<p class="tnote">${G.size>40?'İlk 40 söz göstərilir · ':''}${G.size} söz tapıldı</p>`+gs.map(g=>`<div class="wsg"><div class="wsw"><b>${esc(g.en)}</b>${g.tr?` — <span>${esc(g.tr)}</span>`:''}<button class="say sm" aria-label="Dinlə" onclick="say('${esc(jsq(g.en))}',.85)">${SPK}</button></div>${g.locs.map(x=>`<button class="wsl" onclick="${x.open}"><span>📍 ${esc(x.where)}${x.extra?`<small>${esc(x.extra)}</small>`:''}</span><em>Aç ›</em></button>`).join('')}</div>`).join('');
 }
 boot();
+
+/* ✏️ Grammar səhifəsindən qayıdanda Redaktə rejimi davam edir */
+try{if(sessionStorage.getItem('mnv-edm')==='1'&&lsGet('mnv-tkey',''))setTimeout(()=>{try{if(!TEA){TEA=true;PEND=new Set(DEL);PEDIT=JSON.parse(JSON.stringify(TS.edit))}EDM=true;edBar()}catch(e){}},300)}catch(e){}
 </script>
 
 <script>

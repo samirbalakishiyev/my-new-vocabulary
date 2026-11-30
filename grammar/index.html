@@ -234,6 +234,17 @@ details summary{cursor:pointer;color:var(--brand);font-size:14px;margin-top:6px}
 .ghero{text-align:center;margin:18px 0 18px}.ghero .ghi{font-size:46px;line-height:1}.ghero h1{margin:6px 0 2px;font-size:34px}.ghero p{margin:0;color:var(--muted)}
 .gsec{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:18px 16px;border-radius:18px;border:2px solid var(--brand,#1F3C88);background:var(--surface);font:inherit;color:inherit;cursor:pointer}
 .gsec .gic{font-size:32px;line-height:1}.gsec b{display:block;font-size:19px}.gsec small{display:block;color:var(--muted);font-size:14px;margin-top:2px}.gsec .garr{margin-left:auto;font-size:28px;font-weight:700;color:var(--brand,#1F3C88)}
+#gedbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#B45309;color:#fff;font-size:15px}
+#gedbar button{border:0;border-radius:10px;padding:8px 14px;font-weight:800;background:#fff;color:#B45309}
+body.gedm .wrap{padding-bottom:90px}
+.edq{margin-bottom:12px}.edq .btn{margin-top:10px;padding:10px}
+.edopts div{padding:4px 0}.edopts .ok{color:var(--ok);font-weight:800}
+.edtag{font-style:normal;background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:1px 8px;font-weight:800}
+.edform label{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.edform textarea,.edform input[type=text]{width:100%;font-family:var(--sans);border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);font-size:16px;margin-top:4px}
+.edform .efo{display:flex;align-items:center;gap:8px}.edform .efo input[type=radio]{width:22px;height:22px;flex:none}.edform .efo input[type=text]{margin-top:0}
+.ederr{color:var(--bad);font-weight:800}
+.edtoast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#14213D;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60}
 </style>
 </head>
 <body>
@@ -294,6 +305,13 @@ details summary{cursor:pointer;color:var(--brand);font-size:14px;margin-top:6px}
     <p class="muted" id="mist-sub"></p>
     <button class="btn" id="mist-practice" type="button">Səhvləri təkrar et</button>
     <button class="btn ghost" id="mist-clear" type="button">Siyahını təmizlə</button>
+  </section>
+
+  <section class="screen" id="s-edit" hidden>
+    <div class="topbar"><button class="mini" id="ed-back" type="button" style="margin:0">← Geri</button></div>
+    <h1 id="ed-title"></h1>
+    <p class="muted" id="ed-sub"></p>
+    <div id="ed-body"></div>
   </section>
 
   <div class="modal" id="modal" hidden>
@@ -375,7 +393,7 @@ function showBlocks(){
   }).join("");
   show("s-blocks");
 }
-$("#blocks").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; const d = getDone(b.dataset.b); if (d) showResult(d); else start(b.dataset.b); });
+$("#blocks").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; if (EDG) return edList(b.dataset.b); const d = getDone(b.dataset.b); if (d) showResult(d); else start(b.dataset.b); });
 
 function start(id, isMist){
   if (Date.now() - startedAt < 1500) return; startedAt = Date.now();
@@ -468,6 +486,77 @@ document.addEventListener("click", e => {
   if (b.dataset.go === "topics"){ if (TOPIC && TOPIC.startsWith("__")){ if (!$("#s-blocks").hidden) gHome(); else showBlocks(); } else showTopics(); }
   else if (b.dataset.go === "blocks"){ if (R && R.block){ const bl = GB(R.block); if (bl) TOPIC = bl.topic; } TOPIC ? showBlocks() : showTopics(); }
 });
+/* ✏️ Müəllim düzəlişləri (Redaktə rejimi): sualın mətni, variantları və düz cavabı dəyişdirilə bilir.
+   Düzəlişlər Google Cədvəldəki ortaq tənzimləmədə (state.gedit: "blok#n" → {q,o,a,i}) saxlanılır və bütün şagirdlərdə görünür. */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycby-l8bfI4EZElFAOMaEOvYCJgJXMUX85Y2oI73CaSkS0oPZFpKkkKOHV_pNtYdk818/exec';
+const GEK = 'mnv-gedit', GORIG = {};
+let GED = (() => { try { return JSON.parse(localStorage.getItem(GEK) || '{}') || {}; } catch(e){ return {}; } })();
+const gClone = o => JSON.parse(JSON.stringify(o));
+function gSetQ(t, src){ ['q','o','a','i'].forEach(k => delete t[k]); Object.assign(t, gClone(src)); if (!t.i || !t.i.length) delete t.i; }
+function gApply(){
+  for (const id in GORIG) if (!GED[id]){ const [bid, n] = id.split('#'), b = GB(bid); if (b && b.tests[+n]) gSetQ(b.tests[+n], GORIG[id]); delete GORIG[id]; }
+  for (const id in GED){ const [bid, n] = id.split('#'), b = GB(bid), t = b && b.tests[+n], e = GED[id]; if (!t || !e || !Array.isArray(e.o)) continue; if (!GORIG[id]) GORIG[id] = gClone(t); gSetQ(t, e); }
+}
+gApply();
+(async () => { try { const r = await fetch(SHEET_URL + '?a=cfg&_=' + Date.now()); const o = await r.json(); const g = (o && o.state && o.state.gedit && typeof o.state.gedit === 'object') ? o.state.gedit : {};
+  if (JSON.stringify(g) !== JSON.stringify(GED)){ GED = g; try { localStorage.setItem(GEK, JSON.stringify(GED)); } catch(e){} gApply(); if (EDG && EDB && !$("#s-edit").hidden) edList(EDB); } } catch(e){} })();
+const EDG = (() => { try { return sessionStorage.getItem('mnv-edm') === '1' && !!JSON.parse(localStorage.getItem('mnv-tkey') || '""'); } catch(e){ return false; } })();
+let EDB = null, EDERR = '';
+function edgBar(){ if (!EDG) return; const b = document.createElement('div'); b.id = 'gedbar';
+  b.innerHTML = '<span>✏️ <b>Redaktə rejimi</b> · bloku seç, sualı düzəlt</span><button type="button" id="gedstop">Bitir</button>'; document.body.appendChild(b); document.body.classList.add('gedm');
+  $("#gedstop").onclick = () => { try { sessionStorage.removeItem('mnv-edm'); } catch(e){} location.reload(); }; }
+edgBar();
+function edList(id){
+  EDB = id; const b = GB(id); if (!b) return;
+  $("#ed-title").textContent = b.name; $("#ed-sub").textContent = `${b.tests.length} sual · sualın altındakı «Düzəlt» düyməsinə bas`;
+  $("#ed-body").innerHTML = b.tests.map((t, n) => { const k = `${id}#${n}`, ch = !!GED[k];
+    return `<div class="card edq"><div class="muted small">Sual ${n + 1}${ch ? ' <em class="edtag">dəyişdirilib</em>' : ''}</div><div class="qtext">${fmtQ(t.q)}</div>${t.i ? `<ol class="gitems">${t.i.map((x, j) => `<li><b>${j + 1}.</b>${fmtQ(x)}</li>`).join('')}</ol>` : ''}<div class="edopts">${t.o.map((o, j) => `<div class="${j === t.a ? 'ok' : ''}"><b>${'ABCDE'[j]})</b> ${fmtQ(o)}${j === t.a ? ' ✓' : ''}</div>`).join('')}</div><button class="btn ghost" type="button" data-ed="${n}">✏️ Düzəlt</button></div>`; }).join('');
+  show("s-edit");
+}
+$("#ed-body") && document.addEventListener("click", e => { const b = e.target.closest("[data-ed]"); if (b && EDB) edForm(EDB, +b.dataset.ed); });
+function edForm(id, n){
+  const t = GB(id).tests[n], k = `${id}#${n}`;
+  $("#ed-title").textContent = `Sual ${n + 1} · düzəliş`; $("#ed-sub").textContent = GB(id).name;
+  $("#ed-body").innerHTML = `<form class="card edform" id="edf">
+    <label>Sual mətni<textarea id="ef-q" rows="3">${esc(t.q)}</textarea></label>
+    ${t.i ? `<label>Siyahı (hər sətirdə bir bənd)<textarea id="ef-i" rows="${t.i.length + 1}">${esc(t.i.join('\n'))}</textarea></label>` : ''}
+    <div class="muted small" style="margin:6px 0">Variantlar · düz cavabın yanındakı dairəni seç</div>
+    ${t.o.map((o, j) => `<label class="efo"><input type="radio" name="ef-a" value="${j}" ${j === t.a ? 'checked' : ''}><b>${'ABCDE'[j]})</b><input type="text" id="ef-o${j}" value="${esc(o)}"></label>`).join('')}
+    ${EDERR ? `<p class="ederr">${esc(EDERR)}</p>` : ''}
+    <button class="btn" type="submit" id="ef-save">Yadda saxla</button>
+    ${GED[k] ? '<button class="btn ghost" type="button" id="ef-orig">↺ Orijinala qaytar</button>' : ''}
+    <button class="btn ghost" type="button" id="ef-cancel">Ləğv et</button>
+    <p class="muted small" style="margin-top:10px">Dəyişiklik dərhal bütün şagirdlərdə görünür. &lt;br/&gt;, &lt;b&gt;, &lt;i&gt;, &lt;u&gt; işarələrini olduğu kimi saxla.</p></form>`;
+  EDERR = ''; show("s-edit");
+  $("#ef-cancel").onclick = () => edList(id);
+  if ($("#ef-orig")) $("#ef-orig").onclick = () => edSave(id, n, null);
+  $("#edf").onsubmit = ev => { ev.preventDefault();
+    const cl = v => String(v || '').replace(/\s+/g, ' ').trim();
+    const q = String($("#ef-q").value || '').trim(), o = t.o.map((_, j) => cl($("#ef-o" + j).value)), a = +((document.querySelector('input[name="ef-a"]:checked') || {}).value);
+    const it = $("#ef-i") ? String($("#ef-i").value || '').split('\n').map(cl).filter(Boolean) : null;
+    if (!q){ EDERR = 'Sual mətni boş ola bilməz.'; return edForm(id, n); }
+    if (o.some(x => !x)){ EDERR = 'Variantlar boş ola bilməz.'; return edForm(id, n); }
+    if (new Set(o.map(x => x.toLowerCase())).size !== o.length){ EDERR = 'İki variant eyni ola bilməz.'; return edForm(id, n); }
+    if (!(a >= 0 && a < o.length)){ EDERR = 'Düz cavabı seç.'; return edForm(id, n); }
+    const v = { q, o, a }; if (it && it.length) v.i = it;
+    edSave(id, n, v); };
+}
+async function edSave(id, n, v){
+  const k = `${id}#${n}`, btn = $("#ef-save"); if (btn){ btn.disabled = true; btn.textContent = 'Saxlanılır…'; }
+  try {
+    const key = JSON.parse(localStorage.getItem('mnv-tkey') || '""');
+    const r0 = await fetch(SHEET_URL + '?a=cfg&_=' + Date.now()); const o0 = await r0.json();
+    const st = (o0 && o0.state && typeof o0.state === 'object') ? o0.state : {};
+    const g = (st.gedit && typeof st.gedit === 'object') ? st.gedit : {};
+    if (v){ const orig = GORIG[k] || GB(id).tests[n]; if (JSON.stringify({ q: orig.q, o: orig.o, a: orig.a, ...(orig.i ? { i: orig.i } : {}) }) === JSON.stringify(v)) delete g[k]; else g[k] = v; } else delete g[k];
+    st.gedit = g;
+    const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'cfg', key, state: st }) });
+    const o = await r.json(); if (!o.ok) throw new Error(o.error || 'x');
+    GED = g; try { localStorage.setItem(GEK, JSON.stringify(GED)); } catch(e){} gApply(); edToast(v ? '✅ Saxlanıldı · bütün şagirdlərdə görünür' : '↺ Orijinal sual qaytarıldı'); edList(id);
+  } catch(e){ EDERR = String(e && e.message) === 'key' ? 'Panel açarı səhvdir. Müəllim panelindən yenidən daxil ol.' : 'Saxlamaq alınmadı. Bir az sonra yenidən cəhd et.'; edForm(id, n); }
+}
+function edToast(m){ const d = document.createElement('div'); d.className = 'edtoast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+$("#ed-back").addEventListener("click", () => { if (!$("#ed-body").querySelector("#edf") && EDB){ const b = GB(EDB); TOPIC = b ? b.topic : TOPIC; showBlocks(); } else if (EDB) edList(EDB); });
 location.hash === "#mist" || gHome();
 </script>
 </body>
