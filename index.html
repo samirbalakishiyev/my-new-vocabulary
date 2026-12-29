@@ -468,6 +468,34 @@ button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
 .ckb{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;margin:0 2px 0 6px;padding:0 7px;border-radius:9px;border:1.5px solid #E0A93A;background:#fff;color:#A06A00;font:inherit;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer;vertical-align:middle}
 .ckb.on{background:#F5A524;border-color:#C98208;color:#fff;box-shadow:0 0 0 3px rgba(245,165,36,.25)}
 .psrch{width:100%;font:inherit;font-size:16px;font-weight:700;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin:0 0 12px}.pnone{color:var(--muted,#667);font-weight:700;margin:4px 2px 12px}.prow[hidden]{display:none!important}
+/* 🏆 Ümumi sınaq */
+.uxtop{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px 12px;padding:calc(6px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:1.5px solid var(--line)}
+.uxnav{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.uxn{flex:none;width:38px;height:38px;border-radius:11px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:15px;color:var(--ink)}
+.uxn.dn{background:var(--bl-s);border-color:var(--bl);color:var(--bl)}
+.uxn.cur{background:var(--c);border-color:var(--c);color:#fff}
+.uxsep{flex:none;width:2px;border-radius:2px;background:var(--line);margin:4px 1px}
+.uxinfo{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:var(--muted)}
+.uxpl{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:14px;background:var(--s);border:2px solid var(--c)}
+.uxpb{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-size:18px;display:grid;place-items:center}.uxpb:disabled{opacity:.4;cursor:default}
+.uxpl>div{flex:1;min-width:0}.uxpl b{display:block;font-size:14px;font-weight:900;line-height:1.25}.uxpl small{font-weight:700;color:var(--muted);font-size:12.5px}
+.uxbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 2px}.uxbar i{display:block;height:100%;width:0;background:var(--c)}
+.uxq{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;scroll-margin-top:190px}
+.uxq h3{margin:0 0 6px;font-size:17px;font-weight:900;line-height:1.3}
+.uxs{margin:0 0 10px;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.uxq .opt{min-height:50px;padding:9px 12px}.uxq .opt .a{font-size:16px;font-weight:700}
+.opt.sel{border-color:var(--bl);background:var(--bl-s)}.opt.sel .L{background:var(--bl);color:#fff}
+.uxtf{padding:10px 0;border-top:1.5px solid var(--line)}.uxtf p{margin:0 0 8px;font-weight:700}
+.uxtf>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uxtb{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px;font-weight:800;min-height:44px}
+.uxtb.sel{border-color:var(--bl);background:var(--bl-s);color:var(--bl)}.uxtb:disabled{cursor:default}.uxtb:disabled:not(.sel){opacity:.5}
+.uxlk{margin:10px 0 0;font-size:13px;font-weight:800;color:var(--muted)}
+.uxtx{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:14px;margin-bottom:12px}
+.uxtx p{margin:0 0 10px;font-weight:600;font-size:16.5px;line-height:1.55}.uxtx p:last-child{margin:0}
+.uxjump{display:block;margin:0 0 10px auto;padding:7px 14px;border-radius:999px;border:2px solid var(--c);color:var(--c);background:var(--card);font-weight:800;font-size:14px}
+.uxrev{border-left:6px solid var(--rd)}.uxrev.ok{border-left-color:var(--ok)}.uxrev.mid{border-left-color:#E0A100}
+.uxrev p{margin:4px 0 0;font-weight:600;font-size:15px;overflow-wrap:anywhere}.uxrev .y{color:var(--ok);font-weight:800}.uxrev .x{color:var(--rd);font-weight:800}
+.uxrev h3 em{float:right;font-style:normal;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -8275,7 +8303,7 @@ function home(){
   h+=mb('✍️','Paragraph','Nümunə paraqraflar',Object.keys(ST.pa||{}).length+'/'+PARA.length,'te','paraHome()');
   h+=mb('🧩','Grammar','18 mövzu · 8912 test','482 blok','pu','grammarHome()');
   {const nu=Object.keys(ST.uns||{}).filter(live).length,ng=Object.keys(grMist()).length;h+=mb('❗','Səhvlərim','Səhv cavablar · Əmin olmadıqlarım',String(m+ng)+(nu?' · 🤔 '+nu:''),'rd','mistakes()');}
-  h+=mb('🏆','Ümumi Sınaqlar','Siniflər üzrə sınaqlar','Tezliklə','am','examsHome()');
+  h+=mb('🏆','Ümumi Sınaqlar','Siniflər üzrə sınaqlar',UX.length+' sınaq','am','examsHome()');
   h+=`</div>`;
   h+=`<button class="wgtile" onclick="wgHome()"><span class="mic" aria-hidden="true">📝</span><span><b>Paragraph Writing Guide</b><small>Mövzu seç · açar sözlər və suallarla yaz · pulsuz avtomatik yoxlama</small></span><span class="go">›</span></button>`;
   h+=`<button class="wgtile spk" onclick="location.href='speaking/?v=3'"><span class="mic" aria-hidden="true">🎤</span><span><b>Speaking</b><small>A1–B2 · mövzu seç · ingiliscə danış · avtomatik yoxlama</small></span><span class="go">›</span></button>`;
@@ -8410,14 +8438,159 @@ function grammarHome(){
 }
 /* ---------- 🏆 Ümumi Sınaqlar ---------- */
 const EXAMS=[['5–6','5–6-cı siniflər'],['7–8','7–8-ci siniflər'],['9','9-cu sinif'],['10–11','10–11-ci siniflər']];
+/* Sınaq: q = [nömrə, başlıq, cümlə, variantlar, düzgün hərf] və ya [nömrə, başlıq, '', [[bənd, 'T'|'F'] ×4]]. Yeni sınaq bu siyahıya əlavə olunur. */
+const UX=[{id:'usi1',g:'10–11',t:'Ümumi Sınaq 1',audio:'exams/umumi-sinaq-1.mp3',plays:2,
+script:["When people send a message to another continent, they often think that it travels through space. In fact, about 99 per cent of international internet traffic, goes through cables on the ocean floor.","The idea is older than the internet. In 1858, the first telegraph cable between Europe and North America was completed. It worked for only a few weeks, but it showed that quick communication across the ocean was possible.","Modern cables contain thin glass fibres. Information travels through them as light, so a message can cross the Atlantic, in less than a second. In deep water, a cable is only about as thick as a garden hose. Near the coast, it has extra metal layers, in order to protect it from ships.","Cables are sometimes damaged by fishing boats, anchors or earthquakes. In 2022, a volcano near Tonga broke the country's only international cable. As a result, most people there lost their internet connection, for about five weeks. Special ships find the broken ends, lift them and join them again. To avoid such problems, many countries try to have several cables so that traffic can use another route."],
+parts:[{n:'Listening',a:1,b:4,k:'l'},{n:'Grammar & Vocabulary',a:5,b:17,k:'g'},
+{n:'Reading 18–21',a:18,b:21,k:'r',x:["Today, Vincent van Gogh's paintings cost millions of dollars. During his life, however, he was poor and almost unknown. He began to paint seriously only at the age of about twenty-seven. In the next ten years, he created around 900 paintings.","His younger brother Theo, who sold art in Paris, sent him money every month so that he could buy food and paint. Few people wanted Vincent's pictures, because his bright colours and thick lines looked strange at that time. He also had serious health problems. He died in 1890, when he was only thirty-seven, and Theo died six months later.","Theo's wife, Johanna, was left with a baby and hundreds of paintings. Some people advised her to get rid of them, but she believed in Vincent's talent. In order to make him known, she lent the pictures to exhibitions and sold some of them carefully. In 1914, she also published the letters that Vincent had written to Theo. Readers were touched by them and wanted to see his art.","As a result of her work, van Gogh became famous all over the world. Her son later helped to create the Van Gogh Museum in Amsterdam, which opened in 1973."]},
+{n:'Reading 22–25',a:22,b:25,k:'r',x:["For most of their history, humans were hunters and gatherers. They moved from place to place in order to find animals and wild plants. Then, about 12,000 years ago, some groups in the Middle East began to grow their own food. The first plants included wheat, barley and peas.","Scientists still discuss why this happened. One important reason was probably the climate. When the last ice age ended, the weather became warmer and more regular, so plants could grow better. The number of people may also have increased, and hunting was no longer enough to feed everyone.","Farming changed life completely. People had to stay near their fields, so villages appeared, and some of them later became cities. Extra food could be stored for winter. Because not everyone had to work in the fields, some people became potters, builders, priests or soldiers.","However, not all the results were good. Bones show that many early farmers were shorter and less healthy than hunters, since they ate fewer kinds of food. Living close to animals and to each other also helped diseases to spread. In addition, some families owned more land than others, and the difference between rich and poor grew."]}],
+q:[
+[1,"The passage is mainly about ...","",["a volcano that damaged a country","ships that catch fish in deep water","the history of the first telegraph","satellites that send messages home","links under the sea that carry data"],"E"],
+[2,"Complete the sentence.","Although the 1858 line between two continents stopped working quickly, ...",["it was badly damaged by an earthquake","it proved that fast contact was possible","it was soon replaced by new satellites","it carried messages in the form of light","it was protected by extra metal layers"],"B"],
+[3,"Choose the correct answer to the question.","What is the benefit for a country of having more than one line?",["Fishing boats can easily see the cables.","Messages can travel faster than the light.","Satellites can then be used far less often.","Data can still be sent if one line breaks.","Ships can pass more safely near the coast."],"D"],
+[4,"Are the statements TRUE or FALSE?","",[["Cables have stronger protection close to land than in the deep ocean.","T"],["People in Tonga were mostly offline for more than a month in 2022.","T"],["When a cable breaks, its damaged parts are left on the sea floor.","F"],["A message needs several seconds to travel under the Atlantic.","F"]]],
+[5,"Choose the correct variant.","Linda ... a book three days ago, but she ... it yet.",["was buying, didn't finish","is buying, hadn't finished","has bought, hasn't finished","bought, doesn't finish","bought, hasn't finished"],"E"],
+[6,"Choose the correct option.","My new computer processes information ... than my old one.",["quicker","much quickly","a quicker","more quickly","very quickly"],"D"],
+[7,"Match the words to their definitions.","1. ancestor   2. orphan   3. witness\n\na. a person who sees an event happening\nb. a child whose parents are dead\nc. any member of your family from long ago",["1-c, 2-a, 3-b","1-b, 2-c, 3-a","1-a, 2-b, 3-c","1-c, 2-b, 3-a","1-b, 2-a, 3-c"],"D"],
+[8,"Choose the correct variant.","Fortunately, they ... to repair the car and we ... to walk any further.",["could, hadn't","weren't able, hadn't","were able, didn't have","couldn't, didn't have","were able, were able"],"C"],
+[9,"Choose the correct pair of synonyms","",["essential – sufficient","brave – coward","faithful – loyal","precise – quiet","anxious – rapid"],"C"],
+[10,"Complete the sentence.","We wanted to know ... .",["when the meeting would finish","when will the meeting finish","that the meeting had finished","if the meeting has finished","what time the meeting has finished"],"A"],
+[11,"Choose the correct variant.","I don't want ... to eat my sandwich.",["anything","some","any","something","anybody"],"E"],
+[12,"Choose the correct Passive Voice version of the sentence.","Tom was washing the windows at 10 o'clock in the morning.",["The windows were washed at 10 o'clock in the morning by Tom.","The windows are being washed at 10 o'clock in the morning by Tom.","The windows were being washed at 10 o'clock in the morning by Tom.","The windows have been washed at 10 o'clock in the morning by Tom.","Tom was being washed windows at 10 o'clock in the morning."],"C"],
+[13,"Choose the correct form of the verb.","The students were eager ... the competition.",["entering","to enter","enter","entered","enters"],"B"],
+[14,"Choose the correct option.","We took some beautiful photos ... the beach ... sunset.",["at, in","on, at","to, under","by, from","in, at"],"B"],
+[15,"Make up a sentence.","1. will give an answer   2. after   3. she\n4. Mrs Brown   5. all the documents   6. checks",["5, 6, 2, 4, 3, 1","4, 1, 2, 3, 6, 5","5, 3, 1, 2, 4, 6","4, 1, 2, 6, 3, 5","2, 4, 6, 5, 1, 3"],"B"],
+[16,"Choose the correct variant.","To play ... tennis, you need ... rackets and ... suitable court.",["-, -, a","the, -, a","a, -, a","-, -, -","a, -, the"],"A"],
+[17,"Choose the correct option.","She rarely complains about her problems, ... ?",["did she","does she","doesn't she","will she","hasn't she"],"B"],
+[18,"The passage is mainly about ...","",["how people write personal letters","how a museum was built in Paris","how to paint with bright colours","how two brothers sold their art","how an artist won fame too late"],"E"],
+[19,"Complete the sentence.","Buyers were not interested in van Gogh's works because ...",["his style seemed unusual in those days","his paintings cost millions of dollars","his pictures were too small for houses","his brother wanted to keep all of them","his health did not let him paint enough"],"A"],
+[20,"Choose the correct answer to the passage.","What did Johanna do with the paintings to make people notice them?",["She sold all of them in a very short time.","She sent them to the Louvre as a present.","She hung them in the house of her brother.","She let galleries show them for some time.","She printed small copies of them in books."],"D"],
+[21,"Are the statements TRUE or FALSE?","",[["Theo lived for only half a year after Vincent's death.","T"],["Vincent's letters to his brother moved the people who read them.","T"],["Everybody told Johanna to keep the paintings she had received.","F"],["Van Gogh had been a serious painter since he was a teenager.","F"]]],
+[22,"The passage is mainly about ...","",["the tools used by the first soldiers","the climate during the last ice age","the move from hunting to growing food","the first rich families in the east","the wild animals of the Middle East"],"C"],
+[23,"Complete the sentence.","Some villagers could do jobs outside agriculture because ...",["their fields were too small to use","the weather was too cold for plants","they were stronger than the hunters","others produced enough food for them","their animals did most of the work"],"D"],
+[24,"Choose the correct answer.","Why were numerous early farmers in worse health than hunters?",["Their water was not protected.","They had less choice of food.","Their houses were very cold.","Their work was more dangerous.","Their children had to work too."],"B"],
+[25,"Are the statements TRUE or FALSE?","",[["Many of the first farmers were not as tall as hunters.","T"],["The earliest farmers in the Middle East started with rice.","F"],["More stable weather made it easier for crops to grow.","T"],["Farming made all families equally rich.","F"]]]
+]}];
+/* İşlənənlər 'mnv-exam' açarında: {sınaq:{cəhd №:{a:{sual:cavab},pl:neçə dəfə dinlənilib,ps:səsin yeri,s:bal,at}}}. Cavab yazıldısa, dəyişmir. */
+const uxAll=()=>{const o=lsGet('mnv-exam',{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
+const uxE=id=>UX.find(e=>e.id===id);
+const uxNo=id=>Math.max(0,...Object.keys(uxAll()[id]||{}).map(Number));
+const uxAt=(id,n)=>{const o=(uxAll()[id]||{})[n||uxNo(id)]||{};return Object.assign({},o,{a:o.a||{}})};
+function uxPut(id,n,f){const o=uxAll();o[id]=o[id]||{};const t=o[id][n]=o[id][n]||{a:{}};t.a=t.a||{};f(t);lsSet('mnv-exam',o)}
+const uxTF=q=>Array.isArray(q[3][0]);
+const uxLock=(q,a)=>uxTF(q)?!!a&&[0,1,2,3].every(i=>a[i]):!!a;
+const uxDone=(e,t)=>e.q.filter(q=>uxLock(q,t.a[q[0]])).length;
+function uxPt(q,a){if(!a)return 0;if(!uxTF(q))return a===q[4]?1:0;if(!uxLock(q,a))return 0;const k=q[3].filter((x,i)=>a[i]===x[1]).length;return k===4?1:k===3?.5:0}
+const uxSum=(e,t,p)=>e.q.reduce((s,q)=>s+(!p||(q[0]>=p.a&&q[0]<=p.b)?uxPt(q,t.a[q[0]]):0),0);
+const uxPc=(e,t)=>Math.round(uxSum(e,t)/e.q.length*1000)/10;
 function examsHome(){
-  V={};let h=hdr('Ümumi Sınaqlar','Siniflər üzrə','home()','am')+`<div style="${colorVars('am')}">`;
-  h+=`<div class="vgrid">`+EXAMS.map(([n,az])=>`<button class="soon" style="${colorVars('am')}" onclick="examSoon('${n}')"><b>${n}</b><span class="vs" style="font-weight:700;color:var(--muted)">${az}</span><em>Tezliklə</em></button>`).join('')+`</div>`;
+  uxStop();V={};let h=hdr('Ümumi Sınaqlar','Siniflər üzrə','home()','am')+`<div style="${colorVars('am')}">`;
+  h+=`<div class="vgrid">`+EXAMS.map(([n,az])=>{const c=UX.filter(e=>e.g===n).length;return `<button class="soon" style="${colorVars('am')}${c?';border-style:solid':''}" onclick="${c?'uxList':'examSoon'}('${n}')"><b>${n}</b><span class="vs" style="font-weight:700;color:var(--muted)">${az}</span><em>${c?c+' sınaq':'Tezliklə'}</em></button>`}).join('')+`</div>`;
   app.innerHTML=h+`</div>`;window.scrollTo(0,0);
 }
 function examSoon(n){
   V={};app.innerHTML=hdr(n+' · Ümumi Sınaqlar','Tezliklə','examsHome()','am')+`<div style="${colorVars('am')}"><div class="empty">⏳ Bu sınaqlar hələ hazırlanır və tezliklə istifadəyə veriləcək.<br>Yenilikləri "Bilirdinizmi?" qeydində elan edəcəyik.</div></div>`;window.scrollTo(0,0);
 }
+function uxList(g){
+  uxStop();V={};let h=hdr(g+' · Ümumi Sınaqlar','Sınağı seçin','examsHome()','am')+`<div class="list" style="${colorVars('am')}">`;
+  UX.filter(e=>e.g===g).forEach(e=>{const n=uxNo(e.id),t=uxAt(e.id),d=uxDone(e,t);
+    const s=!n?'25 sual · 100 bal · dinləmə var':t.at?`Nəticə: ${t.s} bal`+(n>1?` · ilk nəticə: ${uxAt(e.id,1).s||0} bal`:''):`Davam edir: ${d}/${e.q.length} sual işlənib`;
+    h+=`<button class="row" onclick="uxIntro('${e.id}')"><div><div class="t">🏆 ${esc(e.t)}</div><div class="s">${s}</div></div><span class="badge">${!n?'Başla':t.at?'Bax':'Davam et'}</span></button>`});
+  app.innerHTML=h+`</div>`;window.scrollTo(0,0);
+}
+function uxIntro(id){
+  const e=uxE(id),n=uxNo(id),t=uxAt(id);if(n&&t.at)return uxRes(id);
+  uxStop();V={};app.innerHTML=hdr(e.t,e.g+' · 25 sual · 100 bal',`uxList('${e.g}')`,'am')+`<div style="${colorVars('am')}"><div class="uxq"><h3>Başlamazdan əvvəl oxu</h3><ul style="margin:0;padding-left:20px;font-weight:600;display:grid;gap:6px">
+<li>Dinləmə mətnini ən çoxu <b>${e.plays} dəfə</b> dinləyə bilərsən.</li><li>Yuxarıdakı nömrələrlə sualları istədiyin ardıcıllıqla işlə.</li><li><b>Seçdiyin cavabı sonra dəyişmək olmur</b>, diqqətlə seç.</li><li>True/False sualında 4 bəndin hamısını seçəndə cavab bağlanır. 4 düz – tam bal, 3 düz – yarım bal, 3-dən az – 0 bal.</li><li>Vaxt məhdudiyyəti yoxdur. Çıxsan, qaldığın yerdən davam edəcəksən.</li></ul></div><button class="btn" onclick="uxStart('${id}')">${n?'Davam et':'Sınağa başla'}</button></div>`;window.scrollTo(0,0);
+}
+function uxStart(id,again){
+  const e=uxE(id);let n=uxNo(id);if(!n||again){n++;uxPut(id,n,()=>{})}
+  uxStop();V={ux:id,un:n,fin:false};const t=uxAt(id,n),q=e.q.find(q=>!uxLock(q,t.a[q[0]]));q?uxGo(q[0]):uxFinish();
+}
+const uxPart=(e,n)=>e.parts.find(p=>n>=p.a&&n<=p.b);
+function uxOpts(q,a){
+  if(uxTF(q)){const L=uxLock(q,a);a=a||{};
+    return q[3].map((x,i)=>`<div class="uxtf"><p>${q[0]}.${i+1}. ${esc(x[0])}</p><div>${['T','F'].map(v=>`<button class="uxtb${a[i]===v?' sel':''}" aria-pressed="${a[i]===v}" ${L?'disabled':''} onclick="uxTf(${q[0]},${i},'${v}')">${v==='T'?'True':'False'}</button>`).join('')}</div></div>`).join('')}
+  return `<div class="opts">`+q[3].map((x,i)=>{const l='ABCDE'[i];return `<button class="opt${a===l?' sel':a?' dim':''}" ${a?'disabled':''} onclick="uxPick(${q[0]},'${l}')"><span class="L">${l}</span><span class="a">${esc(x)}</span></button>`}).join('')+`</div>`;
+}
+function uxCard(q,a){return `<h3>${q[0]}. ${esc(q[1])}</h3>${q[2]?`<p class="uxs">${esc(q[2])}</p>`:''}${uxOpts(q,a)}${uxLock(q,a)?'<p class="uxlk">🔒 Cavab qeydə alındı</p>':''}`}
+function uxNav(e,t,cur){
+  return `<div class="uxnav" id="uxnav">`+e.q.map(q=>`${e.parts.some(p=>p.a===q[0]&&p.a>1)?'<span class="uxsep"></span>':''}<button class="uxn${uxLock(q,t.a[q[0]])?' dn':''}${q[0]===cur?' cur':''}" aria-label="Sual ${q[0]}" onclick="uxGo(${q[0]})">${q[0]}</button>`).join('')+`</div><div class="uxinfo"><span>${esc(uxPart(e,cur).n)}</span><span>${uxDone(e,t)}/${e.q.length} işlənib</span></div>`;
+}
+function uxNavUp(){const e=uxE(V.ux),b=document.getElementById('uxnb');if(!b)return;const o=document.getElementById('uxnav'),x=o?o.scrollLeft:0;b.innerHTML=uxNav(e,uxAt(V.ux,V.un),V.cur);const nv=document.getElementById('uxnav'),c=nv.querySelector('.cur');nv.scrollLeft=x;if(c&&(c.offsetLeft<nv.scrollLeft+nv.offsetLeft+44||c.offsetLeft>nv.scrollLeft+nv.offsetLeft+nv.clientWidth-88))nv.scrollLeft=c.offsetLeft-nv.offsetLeft-nv.clientWidth/2+20}
+function uxGo(n){
+  const e=uxE(V.ux);if(!e)return;clearTimeout(V.tm);const p=uxPart(e,n),t=uxAt(V.ux,V.un);
+  if(p.k==='l'&&V.cur&&uxPart(e,V.cur)===p&&document.getElementById('uxq'+n)){V.cur=n;uxNavUp();document.getElementById('uxq'+n).scrollIntoView({block:'start'});return}
+  V.cur=n;V.fin=false;if(p.k!=='l')uxStop();
+  let h=hdr(e.t,'',`uxList('${e.g}')`,'am')+`<div style="${colorVars('am')}"><div class="uxtop"><div id="uxnb">${uxNav(e,t,n)}</div>${p.k==='l'?'<div class="uxpl" id="uxpl"></div>':''}</div>`;
+  if(p.k==='l'){for(let i=p.a;i<=p.b;i++){const q=e.q[i-1];h+=`<div class="uxq" id="uxq${i}">${uxCard(q,t.a[i])}</div>`}
+    h+=`<button class="btn" onclick="uxNext(${p.b})">Növbəti suallara keç ›</button>`}
+  else{if(p.x)h+=`<button class="uxjump" onclick="document.getElementById('uxq${n}').scrollIntoView({block:'start',behavior:'smooth'})">Suala keç ↓</button><div class="uxtx">${p.x.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+    h+=`<div class="uxq" id="uxq${n}"${p.x?' style="scroll-margin-top:110px"':''}>${uxCard(e.q[n-1],t.a[n])}</div>`}
+  h+=`<div id="uxfin">${uxFin()}</div></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);uxNavUp();if(p.k==='l'){uxPl();if(n>p.a)document.getElementById('uxq'+n).scrollIntoView({block:'start'})}
+}
+function uxFin(){const e=uxE(V.ux),l=e.q.length-uxDone(e,uxAt(V.ux,V.un));
+  return V.fin?`<div class="uxq" style="margin-top:12px"><h3>${l} sual işlənməyib. Sınağı bitirmək istəyirsən?</h3><p class="uxs">İşlənməyən suallara bal verilmir.</p><div class="pbtns"><button class="btn" onclick="uxFinish()">Bəli, bitir</button><button class="btn ghost" onclick="uxAsk(false)">Xeyr, davam et</button></div></div>`:`<button class="btn ghost" onclick="uxAsk(true)">Sınağı bitir</button>`}
+function uxAsk(v){V.fin=v;const b=document.getElementById('uxfin');b.innerHTML=uxFin();if(v)b.scrollIntoView({block:'nearest'})}
+function uxNext(n){ /* n-dən sonrakı ilk işlənməmiş sual, yoxdursa əvvəldən */
+  const e=uxE(V.ux),t=uxAt(V.ux,V.un),L=e.q.filter(q=>!uxLock(q,t.a[q[0]])).map(q=>q[0]);
+  if(!L.length)return uxFinish();uxGo(L.find(x=>x>n)||L[0]);
+}
+function uxAfter(n){
+  const e=uxE(V.ux),t=uxAt(V.ux,V.un),q=e.q[n-1],id=V.ux,un=V.un,k=uxLock(q,t.a[n]),ls=uxPart(e,n).k==='l';if(ls)V.cur=n;
+  document.getElementById('uxq'+n).innerHTML=uxCard(q,t.a[n]);uxNavUp();if(!k)return;uxAsk(false);
+  if(!ls||uxDone(e,t)===e.q.length){const c=V;clearTimeout(V.tm);V.tm=setTimeout(()=>{if(V===c&&V.ux===id&&V.un===un&&V.cur===n)uxNext(n)},ls?900:550)}
+}
+function uxPick(n,l){if(uxAt(V.ux,V.un).at||uxAt(V.ux,V.un).a[n])return;uxPut(V.ux,V.un,t=>{t.a[n]=l});uxAfter(n)}
+function uxTf(n,i,v){const q=uxE(V.ux).q[n-1],T=uxAt(V.ux,V.un);if(T.at||uxLock(q,T.a[n]))return;uxPut(V.ux,V.un,t=>{t.a[n]=t.a[n]||{};t.a[n][i]=v});uxAfter(n)}
+/* 🎧 səs: ən çoxu e.plays dəfə; dayandırıb davam etmək yeni dinləmə sayılmır */
+let UA=null;
+function uxStop(){if(UA)try{UA.el.pause()}catch(e){}}
+const uxMS=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+z2(s%60)};
+function uxPl(){
+  const b=document.getElementById('uxpl');if(!b)return;const e=uxE(V.ux),t=uxAt(V.ux,V.un),on=UA&&UA.id===V.ux&&UA.n===V.un&&!UA.el.paused,mid=(t.ps||0)>0,left=Math.max(0,e.plays-(t.pl||0)),can=on||mid||left>0;
+  const d=(UA&&UA.el.duration)||0,cu=on?UA.el.currentTime:t.ps||0;
+  b.innerHTML=`<button class="uxpb" ${can?'':'disabled'} aria-label="${on?'Dayandır':'Dinlə'}" onclick="uxPlay()">${on?'❚❚':'▶'}</button><div><b>${UA&&UA.err?'Səs yüklənmədi. İnterneti yoxlayıb yenidən bas.':on?`${t.pl}-ci dinləmə gedir`:mid?'Davam etmək üçün bas':left?'Dinləməyə başla':'Dinləmə haqqı bitib'}</b><div class="uxbar"><i id="uxbi" style="width:${d?cu/d*100:0}%"></i></div><small><span id="uxtm">${uxMS(cu)}</span> · ${left} dinləmə qalıb</small></div>`;
+}
+function uxPlay(){
+  const id=V.ux,n=V.un,e=uxE(id),t=uxAt(id,n);
+  if(UA&&UA.id===id&&UA.n===n&&!UA.el.paused){UA.el.pause();return}
+  if(!(t.ps>0)&&(t.pl||0)>=e.plays)return;
+  if(!UA||UA.id!==id||UA.n!==n||UA.err){uxStop();const el=new Audio(e.audio),A=UA={id,n,el,err:false,sv:0};el.preload='auto';
+    const mine=()=>UA===A,here=()=>mine()&&V.ux===id&&V.un===n&&document.getElementById('uxpl');
+    if(t.ps>0)el.addEventListener('loadedmetadata',()=>{try{el.currentTime=Math.min(t.ps,el.duration-.5)}catch(x){}},{once:true});
+    el.addEventListener('playing',()=>{A.err=false;const c=uxAt(id,n);if(!(c.ps>0))uxPut(id,n,o=>{o.pl=(o.pl||0)+1;o.ps=.01});if(here())uxPl()});
+    el.addEventListener('timeupdate',()=>{if(!here()){el.pause();return}const c=el.currentTime;if(!el.ended&&c>0&&Math.abs(c-A.sv)>1.5){A.sv=c;uxPut(id,n,o=>{o.ps=c})}const i=document.getElementById('uxbi'),m=document.getElementById('uxtm');if(i&&el.duration)i.style.width=c/el.duration*100+'%';if(m)m.textContent=uxMS(c)});
+    el.addEventListener('pause',()=>{if(!el.ended&&el.currentTime>0)uxPut(id,n,o=>{if(o.ps>0)o.ps=el.currentTime});if(here())uxPl()});
+    el.addEventListener('ended',()=>{A.sv=0;uxPut(id,n,o=>{o.ps=0});if(here())uxPl()});
+    el.addEventListener('error',()=>{A.err=true;if(here())uxPl()});
+  }else if(UA.el.ended)UA.el.currentTime=0;
+  const p=UA.el.play();if(p&&p.catch)p.catch(()=>{if(document.getElementById('uxpl'))uxPl()});
+}
+function uxFinish(){
+  const id=V.ux,n=V.un,e=uxE(id),t=uxAt(id,n);clearTimeout(V.tm);uxStop();
+  if(!t.at){const s=uxPc(e,t),r=uxSum(e,t),at=Date.now();uxPut(id,n,o=>{o.s=s;o.at=at;o.ps=0});
+    const w=e.q.filter(q=>uxPt(q,t.a[q[0]])<1).map(q=>'№'+q[0]);
+    ST.log.push({sec:e.t+' · '+e.g+(n>1?' · '+n+'-ci cəhd':''),g:'exam|'+id,r,n:e.q.length,p:s,w,at,sent:0});if(ST.log.length>300)ST.log=ST.log.slice(-300);save();try{syncRes(ST.log[ST.log.length-1])}catch(x){}
+    uxRes(id);if(s===100)fireworks();return}
+  uxRes(id);
+}
+function uxRes(id){
+  const e=uxE(id),n=uxNo(id),t=uxAt(id,n);uxStop();V={logAt:t.at};
+  let h=hdr(e.t,'Nəticə',`uxList('${e.g}')`,'am')+`<div style="${colorVars('am')}"><div class="res"><div class="big">${t.s}</div><p>100 bal üzərindən · ${uxSum(e,t)}/${e.q.length}</p>${n>1?`<p>${n}-ci cəhd · İlk nəticə: ${uxAt(id,1).s||0} bal</p>`:''}</div>`;
+  if(hasPR()||AUTO())h+=`<div id="sendbox">${sendBox()}</div>`;
+  h+=`<p class="sec-title">Bölmələr üzrə</p><div class="uxq"><table class="wgtab">${e.parts.map(p=>`<tr><td>${esc(p.n)}</td><td>${uxSum(e,t,p)*4} / ${(p.b-p.a+1)*4} bal</td></tr>`).join('')}</table></div>`;
+  h+=`<div id="uxre"><button class="btn" onclick="uxRe('${id}',1)">Sınağı yenidən işlə</button></div>`;
+  h+=`<p class="sec-title">Cavablar</p>`;
+  e.q.forEach(q=>{const a=t.a[q[0]],p=uxPt(q,a);let b='';
+    if(uxTF(q))b=q[3].map((x,i)=>{const v=a&&a[i],w=k=>k==='T'?'True':'False';return `<p>${q[0]}.${i+1}. ${esc(x[0])}<br><span class="${v===x[1]?'y':'x'}">${v===x[1]?'✓ '+w(v):'✗ '+(v?w(v):'cavab yoxdur')}</span>${v===x[1]?'':` · <span class="y">Düzgün: ${w(x[1])}</span>`}</p>`}).join('');
+    else{const f=l=>l+') '+esc(q[3]['ABCDE'.indexOf(l)]);b=(q[2]?`<p class="uxs" style="margin:4px 0 6px">${esc(q[2])}</p>`:'')+(p?`<p class="y">✓ ${f(a)}</p>`:`<p class="x">✗ ${a?f(a):'Cavab yoxdur'}</p><p class="y">Düzgün: ${f(q[4])}</p>`)}
+    h+=`<div class="uxq uxrev ${p===1?'ok':p?'mid':''}"><h3><em>${p*4} bal</em>${q[0]}. ${esc(q[1])}</h3>${b}</div>`});
+  h+=`<details class="wgd"><summary>🎧 Dinləmə mətni (Audio Script)</summary><div class="uxtx" style="border:0;margin:0">${e.script.map(x=>`<p>${esc(x)}</p>`).join('')}</div></details>`;
+  app.innerHTML=h+`<button class="btn ghost" onclick="uxList('${e.g}')">Geri qayıt</button></div>`;window.scrollTo(0,0);
+}
+function uxRe(id,a){document.getElementById('uxre').innerHTML=a?`<div class="uxq" style="margin-top:12px"><h3>Sınaq əvvəldən başlayacaq. İlk nəticən yadda qalır.</h3><button class="btn" onclick="uxStart('${id}',1)">Bəli, başla</button><button class="btn ghost" onclick="uxRe('${id}',0)">Xeyr</button></div>`:`<button class="btn" onclick="uxRe('${id}',1)">Sınağı yenidən işlə</button>`}
 function levels(s){
   V={s};const o=SECS[s];
   let h=hdr(exName(s),o.az+' · səviyyəni seçin',LSECS.includes(s)?'examHome()':VSECS.includes(s)?'vocabHome()':'home()',o.c)+`<div class="list" style="${colorVars(o.c)}">`;
@@ -8604,7 +8777,7 @@ function delMist(id){delete ST.mist[id];save();mistakes()}
 let RCONF=false;
 function resetAll(){RCONF=true;home()}
 function resetNo(){RCONF=false;home()}
-function resetYes(){RCONF=false;ST={known:{},mist:{},done:{},learned:{},rd:{},dl:{},log:[],pa:{},uns:{},fc:{}};save();home()}
+function resetYes(){RCONF=false;ST={known:{},mist:{},done:{},learned:{},rd:{},dl:{},log:[],pa:{},uns:{},fc:{}};save();lsSet('mnv-exam',{});home()}
 
 /* ---------- make up sentences ---------- */
 function mkHTML(q){
@@ -9123,7 +9296,7 @@ let REG=lsGet('mnv-reg2',null);
 /* ☁️ İRƏLİLƏYİŞ SİNXRONU — şagirdin işlədikləri telefon nömrəsinə bağlı Google Cədvəldə ("İrəliləyiş" vərəqi) saxlanır.
    Eyni nömrə ilə başqa telefonda / kompüterdə açanda hamısı geri gəlir. Heç nə silinmir: iki cihazın işi birləşdirilir. */
 const PSYNC=(()=>{
-  const META='mnv-ps',INC=/^(?:myvocab-v2|myvocab-prof|mnv-paV2|mnv-speak|mnv-speak-lv|mnv-pwlab|gr_done|gr_mist|e9-msq|e9-msn)$/,EXC=/(?:^|[-_])(?:tkey|reg2?|blok|gone|ps|cfg|q|sendq|dev|tdev)$/i;
+  const META='mnv-ps',INC=/^(?:myvocab-v2|myvocab-prof|mnv-paV2|mnv-speak|mnv-speak-lv|mnv-pwlab|gr_done|gr_mist|e9-msq|e9-msn|mnv-exam)$/,EXC=/(?:^|[-_])(?:tkey|reg2?|blok|gone|ps|cfg|q|sendq|dev|tdev)$/i;
   const url=()=>SHEET_URL,tel=()=>{try{return REG&&REG.tel?String(REG.tel):''}catch(e){return ''}};
   const ok=k=>!!k&&k!==META&&INC.test(k)&&!EXC.test(k);
   const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+s.length};
